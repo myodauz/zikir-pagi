@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dzikir harian</title>
+<meta name="claude:search" content="Checklist dzikir pagi dan petang dengan skor harian 0–100%. Centang bacaan, tambah doa sendiri, dan bandingkan skor per hari, pekan, bulan, atau tahun.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f7fa;--card:#fff;--ink:#17233b;--mute:#5a6780;--line:#d5dde9;--acc:#c73d00;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121214;--card:#1f1f23;--ink:#e8eef8;--mute:#9dabc4;--line:#35353c;--acc:#ff6a2b;--on:#0f1828}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121214;--card:#1f1f23;--ink:#e8eef8;--mute:#9dabc4;--line:#35353c;--acc:#ff6a2b;--on:#0f1828}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+.sky{background:linear-gradient(#24345c,#8a6a8f 70%,#e7a977);color:#fff;border-radius:999px 999px 14px 14px;text-align:center;padding:2.6rem 1rem 1rem}
+.sky b{font-size:3.6rem;font-weight:800;display:block;line-height:1}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.45rem .7rem}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+h2{font-size:1.05rem;margin:1.4rem 0 .3rem;display:flex;justify-content:space-between}
+label{display:flex;gap:.7rem;padding:.7rem 0;border-bottom:1px solid var(--line);align-items:center;cursor:pointer}
+label input{width:1.35rem;height:1.35rem;accent-color:var(--acc);flex:none}
+label span{flex:1}small{color:var(--mute);display:block}
+.ar{font:1.15rem/1.8 Amiri,serif;direction:rtl;text-align:right;display:block}
+.bar{display:grid;grid-template-columns:8rem 1fr 3rem;gap:.5rem;align-items:center;margin:.35rem 0;font-size:.9rem}
+.bar i{display:block;height:.8rem;background:var(--acc);border-radius:4px}
+a{color:var(--acc)}
+.sky{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:10px;padding:1rem}.sky b{color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:.8rem}.stats strong{font-size:1.5rem;display:block}
+.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:800;width:100%}
+textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.5rem;box-sizing:border-box}
+#reader{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem calc(1rem + env(safe-area-inset-bottom,0px));z-index:5}
+#reader[hidden]{display:none}#reader>div{max-width:34rem;margin:auto}
+#rtext{font:1.7rem/2.3 Amiri,serif;white-space:pre-wrap;text-align:center}
+#tap{font-size:1.8rem;padding:1.2rem;margin-bottom:.6rem}
+:root:root{color-scheme:dark;--bg:#0c0c0e;--card:#1b1b1f;--ink:#f4f1ea;--mute:#a9a6a0;--line:#34343a;--acc:#ff6a2b;--on:#111}
+:root:root.light{color-scheme:light;--bg:#f7f7fa;--card:#fff;--ink:#17233b;--mute:#5a6780;--line:#d5dde9;--acc:#c73d00;--on:#fff}
+#menu{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1rem}
+#menu .go{aspect-ratio:1;color:#15120a;border:4px double #15120a;border-radius:16px;font:700 1.15rem/1.2 Amiri,serif}
+#rarti{text-align:center}#rref{display:block;text-align:center}
+</style></head><body><main>
+<div class="row" style="justify-content:space-between"><strong>Dzikir pagi &amp; petang</strong><button id="mode">✓ Gelap</button></div>
+<p class="ar" style="text-align:center">كَانَ رَسُولُ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ يَذْكُرُ اللَّهَ عَلَى كُلِّ أَحْيَانِهِ</p>
+<p style="text-align:center">‘Aisyah radhiyallahu ‘anha mengabarkan bahwa Rasulullah shallallahu ‘alaihi wa sallam berzikir kepada Allah di setiap waktunya. <small>(HR. Muslim no. 373)</small></p>
+<div class="sky"><b id="pct">0%</b><span id="sum"></span><div class="stats"><div><strong id="streak">0</strong><small>Hari beruntun</small></div><div><strong id="week">0%</strong><small>Rata-rata 7 hari</small></div><div><strong id="total">0</strong><small>Hari aktif</small></div></div></div>
+<p class="row" style="justify-content:center"><button id="prev" aria-label="Hari sebelumnya">‹</button><input type="date" id="date"><button id="next" aria-label="Hari berikutnya">›</button></p>
+<div id="menu"></div>
+<p id="status" role="status"><small>Memuat data…</small></p>
+<div id="list"></div>
+<h2>Tambah doa sendiri</h2>
+<div class="row"><input id="nm" placeholder="Nama doa" style="flex:1"><input id="ct" type="number" min="1" value="1" aria-label="Jumlah bacaan" style="width:4.5rem"><select id="sec" aria-label="Waktu"><option value="p">Pagi</option><option value="s">Petang</option><option value="h">Harian</option></select><textarea id="tx" rows="4" dir="auto" placeholder="Tulis bacaan doa (Arab, latin, atau arti)" style="width:100%"></textarea><button id="add" class="go">Simpan doa</button></div>
+<h2>Perbandingan skor</h2>
+<div class="row" id="tabs"></div><div id="chart"></div>
+<small>Rata-rata dihitung sejak hari pertama kamu mencentang; hari yang kosong bernilai 0%.</small>
+</main>
+<div id="reader" hidden role="dialog" aria-label="Baca dzikir"><div><div class="row" style="justify-content:space-between"><small id="rpos"></small><button id="rclose">Tutup</button></div><h2 id="rname"></h2><p id="rtext" dir="auto"></p><p id="rarti"></p><p><small id="rref"></small></p><button id="tap" class="go"></button><div class="row" style="justify-content:space-between"><button id="rprev">Sebelumnya</button><button id="rnext">Lewati</button></div></div></div>
+<script>
+// [id, waktu (p/s/h, b = pagi & petang), nama, jumlah, awal lafaz]
+const BASE=[
+["kursi","b","Ayat Kursi",1,"اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ"],
+["ikhlas","b","Surat Al-Ikhlas",3,"قُلْ هُوَ اللَّهُ أَحَدٌ"],
+["falaq","b","Surat Al-Falaq",3,"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ"],
+["nas","b","Surat An-Naas",3,"قُلْ أَعُوذُ بِرَبِّ النَّاسِ"],
+["mulk","p","Ashbahnaa wa ashbahal mulku lillah",1,"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ"],
+["mulk","s","Amsainaa wa amsal mulku lillah",1,"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ للهِ"],
+["bika","p","Allahumma bika ashbahnaa",1,"اَللَّهُمَّ بِكَ أَصْبَحْنَا"],
+["bika","s","Allahumma bika amsainaa",1,"اللَّهُمَّ بِكَ أَمْسَيْنَا"],
+["istig","b","Sayyidul Istighfar",1,"اَللَّهُمَّ أَنْتَ رَبِّيْ"],
+["afini","b","Allahumma ‘aafinii fii badanii",3,"اَللَّهُمَّ عَافِنِيْ فِيْ بَدَنِيْ"],
+["afwa","b","Allahumma innii as-alukal ‘afwa",1,"اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ"],
+["alim","b","Allahumma ‘aalimal ghaibi",1,"اَللَّهُمَّ عَالِمَ الْغَيْبِ"],
+["bism","b","Bismillahilladzi laa yadhurru",3,"بِسْمِ اللهِ الَّذِي لاَ يَضُرُّ"],
+["radh","b","Radhiitu billaahi rabbaa",3,"رَضِيْتُ بِاللهِ رَبًّا"],
+["hayyu","b","Yaa Hayyu yaa Qayyuum",1,"يَا حَيُّ يَا قَيُّوْمُ"],
+["fitrah","p","Ashbahnaa ‘alaa fitratil Islam",1,"أَصْبَحْنَا عَلَى فِطْرَةِ اْلإِسْلاَمِ"],
+["fitrah","s","Amsainaa ‘alaa fitratil Islam",1,"أَمْسَيْنَا عَلَى فِطْرَةِ اْلإِسْلاَمِ"],
+["tahlil","b","Tahlil (10x, atau 1x)","10","لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ"],
+["adada","p","Subhanallah wa bihamdih ‘adada khalqih",3,"سُبْحَانَ اللهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ"],
+["ilman","p","Doa ilmu, rezeki, dan amal",1,"اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ عِلْمًا نَافِعًا"],
+["subh","b","Subhanallah wa bihamdih",100,"سُبْحَانَ اللهِ وَبِحَمْدِهِ"],
+["kalimat","s","A‘uudzu bikalimaatillaah",3,"أَعُوْذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ"],
+["tahlil100","h","Tahlil",100,"لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ"],
+["taubat","h","Astaghfirullah wa atuubu ilaih",100,"أَسْتَغْفِرُ اللهَ وَأَتُوْبُ إِلَيْهِ"]];
+const FULL={"kursi.b": "اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ، لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلاَّ بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ", "ikhlas.b": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ اللَّهُ الصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ", "falaq.b": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ", "nas.b": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ مَلِكِ النَّاسِ إِلَهِ النَّاسِ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ مِنَ الْجِنَّةِ وَالنَّاسِ", "mulk.p": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِيْ هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوْذُ بِكَ مِنْ شَرِّ مَا فِيْ هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوْذُ بِكَ مِنَ الْكَسَلِ وَسُوْءِ الْكِبَرِ، رَبِّ أَعُوْذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", "mulk.s": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِيْ هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوْذُ بِكَ مِنْ شَرِّ مَا فِيْ هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوْذُ بِكَ مِنَ الْكَسَلِ وَسُوْءِ الْكِبَرِ، رَبِّ أَعُوْذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", "bika.p": "اَللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوْتُ وَإِلَيْكَ النُّشُوْرُ", "bika.s": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيْرُ", "istig.b": "اَللَّهُمَّ أَنْتَ رَبِّيْ لاَ إِلَـهَ إِلاَّ أَنْتَ، خَلَقْتَنِيْ وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوْءُ بِذَنْبِيْ فَاغْفِرْ لِيْ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوْبَ إِلاَّ أَنْتَ", "afini.b": "اَللَّهُمَّ عَافِنِيْ فِيْ بَدَنِيْ، اَللَّهُمَّ عَافِنِيْ فِيْ سَمْعِيْ، اَللَّهُمَّ عَافِنِيْ فِيْ بَصَرِيْ، لاَ إِلَـهَ إِلاَّ أَنْتَ. اَللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لاَ إِلَـهَ إِلاَّ أَنْتَ", "afwa.b": "اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَاْلآخِرَةِ، اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِيْنِيْ وَدُنْيَايَ وَأَهْلِيْ وَمَالِيْ اللَّهُمَّ اسْتُرْ عَوْرَاتِى وَآمِنْ رَوْعَاتِى. اَللَّهُمَّ احْفَظْنِيْ مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِيْ، وَعَنْ يَمِيْنِيْ وَعَنْ شِمَالِيْ، وَمِنْ فَوْقِيْ، وَأَعُوْذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِيْ", "alim.b": "اَللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَاْلأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيْكَهُ، أَشْهَدُ أَنْ لاَ إِلَـهَ إِلاَّ أَنْتَ، أَعُوْذُ بِكَ مِنْ شَرِّ نَفْسِيْ، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِيْ سُوْءًا أَوْ أَجُرُّهُ إِلَى مُسْلِمٍ", "bism.b": "بِسْمِ اللهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي اْلأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ", "radh.b": "رَضِيْتُ بِاللهِ رَبًّا، وَبِاْلإِسْلاَمِ دِيْنًا، وَبِمُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا", "hayyu.b": "يَا حَيُّ يَا قَيُّوْمُ بِرَحْمَتِكَ أَسْتَغِيْثُ، أَصْلِحْ لِيْ شَأْنِيْ كُلَّهُ وَلاَ تَكِلْنِيْ إِلَى نَفْسِيْ طَرْفَةَ عَيْنٍ", "fitrah.p": "أَصْبَحْنَا عَلَى فِطْرَةِ اْلإِسْلاَمِ وَعَلَى كَلِمَةِ اْلإِخْلاَصِ، وَعَلَى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِيْنَا إِبْرَاهِيْمَ، حَنِيْفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِيْنَ", "fitrah.s": "أَمْسَيْنَا عَلَى فِطْرَةِ اْلإِسْلاَمِ وَعَلَى كَلِمَةِ اْلإِخْلاَصِ، وَعَلَى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِيْنَا إِبْرَاهِيْمَ، حَنِيْفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِيْنَ", "tahlil.b": "لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ", "tahlil100.h": "لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ", "adada.p": "سُبْحَانَ اللهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ", "ilman.p": "اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً", "subh.b": "سُبْحَانَ اللهِ وَبِحَمْدِهِ", "kalimat.s": "أَعُوْذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", "taubat.h": "أَسْتَغْفِرُ اللهَ وَأَتُوْبُ إِلَيْهِ"};
+BASE.forEach(x=>x[4]=FULL[x[0]+'.'+x[1]]);
+const ARTI={"kursi": ["Allah, tiada sembahan yang benar selain Dia, Yang Mahahidup dan terus mengurus makhluk-Nya. Kantuk dan tidur tidak menimpa-Nya. Milik-Nya seluruh isi langit dan bumi. Tak seorang pun memberi syafaat tanpa izin-Nya. Dia tahu yang di depan dan di belakang mereka, sedangkan mereka hanya tahu sebatas yang Dia kehendaki. Kursi-Nya seluas langit dan bumi, memelihara keduanya tidak memberatkan-Nya. Dia Mahatinggi lagi Mahaagung.", "QS. Al-Baqarah: 255"], "ikhlas": ["Katakan: Dia Allah Yang Esa, tempat bergantung segala sesuatu. Dia tidak beranak, tidak diperanakkan, dan tiada yang setara dengan-Nya.", "QS. Al-Ikhlas: 1-4"], "falaq": ["Aku berlindung kepada Rabb waktu subuh dari kejahatan makhluk, malam yang gelap, peniup buhul sihir, dan pendengki.", "QS. Al-Falaq: 1-5"], "nas": ["Aku berlindung kepada Rabb, Raja, dan sembahan manusia dari bisikan jahat yang bersembunyi, dari golongan jin dan manusia.", "QS. An-Nas: 1-6"], "mulk": ["Kami memasuki waktu ini dan seluruh kerajaan milik Allah, segala puji bagi-Nya. Tiada sembahan yang benar selain Dia semata. Ya Rabb, aku memohon kebaikan waktu ini dan sesudahnya, dan berlindung dari keburukannya, dari kemalasan, buruknya masa tua, azab neraka, dan azab kubur.", "HR. Muslim no. 2723"], "bika": ["Ya Allah, dengan pertolongan-Mu kami memasuki pagi dan petang, hidup dan mati, dan kepada-Mu kami kembali.", "HR. Tirmidzi no. 3391, Abu Daud no. 5068"], "istig": ["Ya Allah, Engkau Rabbku, Engkau menciptakanku dan aku hamba-Mu. Aku memegang janjiku semampuku. Aku berlindung dari keburukan perbuatanku, mengakui nikmat-Mu dan dosaku, maka ampunilah aku. Hanya Engkau yang mengampuni dosa.", "HR. Bukhari no. 6306"], "syahid": ["Ya Allah, pagi ini aku mempersaksikan Engkau, para pemikul Arsy, malaikat, dan seluruh makhluk bahwa Engkaulah Allah, tiada sembahan yang benar selain Engkau, dan Muhammad hamba serta utusan-Mu.", "HR. Abu Daud no. 5069"], "afini": ["Ya Allah, sehatkan badanku, pendengaranku, dan penglihatanku. Aku berlindung kepada-Mu dari kekufuran, kefakiran, dan azab kubur.", "HR. Abu Daud no. 5090"], "afwa": ["Ya Allah, aku memohon ampunan dan keselamatan di dunia dan akhirat, pada agama, dunia, keluarga, dan hartaku. Tutupi aibku, tenangkan rasa takutku, dan jagalah aku dari segala arah.", "HR. Abu Daud no. 5074, Ibnu Majah no. 3871"], "alim": ["Ya Allah yang mengetahui yang gaib dan nyata, pencipta langit dan bumi, aku berlindung dari keburukan diriku, dari setan dan ajakan syiriknya, serta dari berbuat buruk pada diriku atau sesama muslim.", "HR. Tirmidzi no. 3392, Abu Daud no. 5067"], "bism": ["Dengan nama Allah, yang bersama nama-Nya tidak ada yang membahayakan di bumi maupun langit. Dia Maha Mendengar lagi Maha Mengetahui.", "HR. Abu Daud no. 5088, Tirmidzi no. 3388"], "radh": ["Aku ridha Allah sebagai Rabb, Islam sebagai agama, dan Muhammad sebagai nabi.", "HR. Abu Daud no. 5072, Tirmidzi no. 3389"], "hayyu": ["Wahai Yang Mahahidup dan Maha Berdiri Sendiri, dengan rahmat-Mu aku minta pertolongan. Bereskan seluruh urusanku dan jangan serahkan aku pada diriku sendiri walau sekejap.", "HR. Al-Hakim 1: 545"], "fitrah": ["Kami berada di atas fitrah Islam, kalimat ikhlas, agama Nabi Muhammad, dan ajaran bapak kami Ibrahim yang lurus, bukan orang musyrik.", "HR. Ahmad 3: 406"], "subh": ["Mahasuci Allah, segala puji bagi-Nya.", "HR. Muslim no. 2692"], "tahlil": ["Tiada sembahan yang benar selain Allah semata, tanpa sekutu. Milik-Nya kerajaan dan pujian, Dia Mahakuasa atas segala sesuatu.", "HR. An-Nasa'i, Al-Kubra 6: 10"], "tahlil100": ["Tiada sembahan yang benar selain Allah semata, tanpa sekutu. Milik-Nya kerajaan dan pujian, Dia Mahakuasa atas segala sesuatu.", "HR. Bukhari no. 3293, Muslim no. 2691"], "adada": ["Mahasuci Allah dan segala puji bagi-Nya, sebanyak makhluk-Nya, seridha diri-Nya, seberat Arsy-Nya, dan sebanyak tinta kalimat-Nya.", "HR. Muslim no. 2726"], "ilman": ["Ya Allah, aku memohon ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima.", "HR. Ibnu Majah no. 925"], "kalimat": ["Aku berlindung dengan kalimat Allah yang sempurna dari kejahatan makhluk-Nya.", "HR. Ahmad"], "taubat": ["Aku memohon ampun kepada Allah dan bertobat kepada-Nya.", "HR. Bukhari no. 6307, Muslim no. 2702"]};
+BASE.find(x=>x[0]=="afini")[1]="s";
+BASE.splice(BASE.findIndex(x=>x[0]=="afwa"),0,["syahid","p","Persaksian pagi",4,"اَللَّهُمَّ إِنِّيْ أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتَكَ وَجَمِيْعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللهُ لاَ إِلَـهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيْكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُوْلُكَ"]);
+const at=k=>BASE.findIndex(x=>x[0]==k);
+BASE.splice(at("tahlil"),0,...BASE.splice(at("subh"),1));
+const SEC={p:"Pagi",s:"Petang",h:"Harian"},$=i=>document.getElementById(i);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>new Date(s+"T12:00");
+let day=iso(new Date()),days={},custom=[],mode="Hari",col=null,ready=false,chain=Promise.resolve();
+const items=()=>Object.keys(SEC).flatMap(w=>[...BASE,...custom].filter(x=>x[1]==w||(x[1]=="b"&&w!="h")).map(x=>({key:w+"-"+x[0],w,name:x[2],n:x[3],ar:w=="p"&&x[0]=="hayyu"?x[4].replace("أَصْلِحْ","وَأَصْلِحْ")+" أَبَدًا":x[4],arti:ARTI[x[0]],own:x[0][0]=="u"?x[0]:null})));
+const score=d=>days[d]?days[d].done.length/days[d].total*100:0;
+function save(id,data){
+ chain=chain.then(async()=>{
+  if(col)await col.doc(id).set(data);
+  else localStorage.setItem("dz-"+id,JSON.stringify(data));
+ }).catch(()=>{$("status").textContent="Gagal menyimpan. Coba centang ulang."});
+}
+function saveMonth(m){save("m-"+m,{days:Object.fromEntries(Object.entries(days).filter(([k])=>k.startsWith(m)))})}
+function render(){
+ const all=items(),done=new Set(days[day]?.done||[]);
+ $("date").value=day;$("list").textContent=$("menu").textContent="";
+ for(const w in SEC){
+  const list=all.filter(x=>x.w==w),h=document.createElement("h2");
+  h.textContent=SEC[w];h.append(Object.assign(document.createElement("small"),{textContent:list.filter(x=>done.has(x.key)).length+"/"+list.length}));
+  const go1=document.createElement("button");go1.className="go";go1.textContent="Mulai dzikir "+SEC[w].toLowerCase();go1.onclick=()=>openR(w,Math.max(0,list.findIndex(x=>!done.has(x.key))));
+  $("list").append(h);go1.style.background={p:"#e2b866",s:"#6fb7e8",h:"#d9d34a"}[w];$("menu").append(go1);
+  for(const x of list){
+   const l=document.createElement("label"),c=document.createElement("input"),s=document.createElement("span");
+   c.type="checkbox";c.checked=done.has(x.key);c.disabled=!ready;
+   s.textContent=x.name;
+   s.append(Object.assign(document.createElement("small"),{textContent:x.n+"x"}));
+   const r=document.createElement("button");r.textContent="Baca";r.onclick=e=>{e.preventDefault();openR(w,list.indexOf(x))};
+   c.onchange=()=>mark(x.key,c.checked);
+   l.append(c,s,r);
+   if(x.own){const b=document.createElement("button");b.textContent="Hapus";b.onclick=e=>{e.preventDefault();custom=custom.filter(i=>i[0]!=x.own);save("config",{custom:custom.map(a=>({i:a}))});render()};l.append(b)}
+   $("list").append(l);
+  }
+ }
+ const n=all.filter(x=>done.has(x.key)).length;
+ $("pct").textContent=Math.round(n/all.length*100)+"%";
+ $("sum").textContent=n+" dari "+all.length+" bacaan";
+ let st=0;const d=new Date();if(!days[iso(d)])d.setDate(d.getDate()-1);while(days[iso(d)]){st++;d.setDate(d.getDate()-1)}
+ let wk=0;const e=new Date();for(let i=0;i<7;i++){wk+=score(iso(e));e.setDate(e.getDate()-1)}
+ $("streak").textContent=st;$("week").textContent=Math.round(wk/7)+"%";$("total").textContent=Object.keys(days).length;
+ chart();
+}
+function mark(key,on){
+ if(!ready)return;
+ const keys=items().map(i=>i.key),set=new Set(days[day]?.done||[]);
+ on?set.add(key):set.delete(key);
+ const d=keys.filter(k=>set.has(k));
+ if(d.length)days[day]={done:d,total:keys.length};else delete days[day];
+ saveMonth(day.slice(0,7));render();
+}
+let R=null;
+function openR(w,i){R={w,i,c:0};$("reader").hidden=false;show()}
+function show(){
+ const list=items().filter(x=>x.w==R.w),x=list[R.i];
+ if(!x){$("reader").hidden=true;return}
+ $("rpos").textContent=SEC[R.w]+" "+(R.i+1)+" dari "+list.length;
+ $("rname").textContent=x.name;
+ $("rtext").textContent=x.ar||"Belum ada teks.";
+ $("rarti").textContent=x.arti?"“"+x.arti[0]+"”":"";$("rref").textContent=x.arti?"("+x.arti[1]+")":"";
+ $("tap").textContent=R.c+" / "+x.n;
+}
+function step(n){R.i=Math.max(0,R.i+n);R.c=0;show();$("reader").scrollTop=0}
+$("tap").onclick=()=>{if(!ready)return;const x=items().filter(x=>x.w==R.w)[R.i];R.c++;if(R.c>=+x.n){mark(x.key,true);step(1)}else show()};
+$("rprev").onclick=()=>step(-1);$("rnext").onclick=()=>step(1);$("rclose").onclick=()=>$("reader").hidden=true;
+function chart(){
+ const keyOf=d=>{if(mode=="Hari")return iso(d);if(mode=="Pekan"){const m=new Date(d);m.setDate(m.getDate()-(m.getDay()+6)%7);return iso(m)}return iso(d).slice(0,mode=="Bulan"?7:4)};
+ const g={},first=Object.keys(days).sort()[0];
+ if(first)for(let d=parse(first),end=iso(new Date());iso(d)<=end;d.setDate(d.getDate()+1)){const k=keyOf(d);(g[k]??=[]).push(score(iso(d)))}
+ const keys=Object.keys(g).sort().reverse().slice(0,{Hari:14,Pekan:8,Bulan:12,Tahun:99}[mode]);
+ $("chart").textContent=keys.length?"":"Belum ada data. Centang satu bacaan untuk mulai.";
+ for(const k of keys){
+  const v=Math.round(g[k].reduce((a,b)=>a+b,0)/g[k].length),r=document.createElement("div");
+  const name=mode=="Tahun"?k:mode=="Bulan"?parse(k+"-01").toLocaleDateString("id",{month:"long",year:"numeric"}):(mode=="Pekan"?"Mulai ":"")+parse(k).toLocaleDateString("id",{day:"numeric",month:"short"});
+  r.className="bar";r.innerHTML="<span></span><div><i></i></div><span></span>";
+  r.children[0].textContent=name;r.querySelector("i").style.width=v+"%";r.children[2].textContent=v+"%";$("chart").append(r);
+ }
+}
+["Hari","Pekan","Bulan","Tahun"].forEach(m=>{const b=document.createElement("button");b.textContent=m;b.setAttribute("aria-pressed",m==mode);b.onclick=()=>{mode=m;[...$("tabs").children].forEach(c=>c.setAttribute("aria-pressed",c==b));chart()};$("tabs").append(b)});
+const go=n=>{const d=parse(day);d.setDate(d.getDate()+n);if(iso(d)<=iso(new Date())){day=iso(d);render()}};
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+$("date").max=iso(new Date());$("date").onchange=e=>{if(e.target.value&&e.target.value<=iso(new Date()))day=e.target.value;render()};
+$("add").onclick=()=>{const name=$("nm").value.trim();if(!name||!ready)return;custom.push(["u"+Date.now(),$("sec").value,name,Math.max(1,+$("ct").value||1),$("tx").value.trim()]);$("nm").value=$("tx").value="";save("config",{custom:custom.map(a=>({i:a}))});render()};
+function take(id,v){if(id=="config")custom=(v.custom||[]).map(o=>[...o.i]);else if(id.startsWith("m-"))Object.assign(days,v.days)}
+async function start(){
+ render();
+ try{
+  const db=await window.claude?.use("db"),user=await window.claude?.use("user");
+  if(db&&user){
+   col=db.collection("data/users/"+await user.id());
+   (await col.get()).docs.forEach(d=>take(d.id,d.data()));
+   $("status").textContent="";
+  }else{
+   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("dz-"))take(k.slice(3),JSON.parse(localStorage.getItem(k)))}
+   $("status").textContent="Data hanya tersimpan di browser ini.";
+  }
+  ready=true;render();
+ }catch(e){$("status").textContent="Data tidak bisa dimuat. Muat ulang halaman; centang dikunci agar data lama aman."}
+}
+$("mode").onclick=()=>{const l=document.documentElement.classList.toggle("light");$("mode").textContent=l?"Gelap":"✓ Gelap"};
+start();
+</script></body></html>
